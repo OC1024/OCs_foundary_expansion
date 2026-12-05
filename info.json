@@ -1,6 +1,6 @@
 {
   "name": "OCs_foundary_expansion",
-  "version": "0.6.8",
+  "version": "0.6.9",
   "title": "OCs Foundry Expansion",
   "author": "OC1024",
   "space_travel_required": true,
@@ -9,9 +9,9 @@
   "dependencies": [
     "base >= 2.1",
     "space-age",
-    "OCs_base_assets >= 0.6.5",
-    "+ OCs_ammo_casting >= 0.11.7",
-    "+ OCs_stone_casting >=0.9.4",
+    "OCs_base_assets >= 0.6.7",
+    "+ OCs_ammo_casting >= 0.11.9",
+    "+ OCs_stone_casting >=0.9.5",
     "+ OCs_alt_sciences >= 0.3.2",
     "+ OCs_nauvis_science_ports >= 0.2.7",
     "? aai-containers",

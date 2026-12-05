@@ -40,8 +40,9 @@ if mods["metall-and-stars"] then
     { -- lithium conversion
       type = "recipe",
       name = "lithium-conversion",
+      localised_name = { "recipe-name.forging-lithium-plate" },
       energy_required = 1,
-      category = "pressing",
+      categories = "metallurgy",
       icons = {
         {
           icon = "__space-age__/graphics/icons/lithium.png",
@@ -49,10 +50,12 @@ if mods["metall-and-stars"] then
           icon_mipmaps = 4,
         },
         {
-          icon = "__OCs_base_assets__/graphics/icons/overlayer-recipe-foundry.png",
+          icon = "__space-age__/graphics/icons/foundry.png",
           icon_size = 64,
           icon_mipmaps = 4,
-        }
+          scale = 0.25,
+          shift = { -8, 8 },
+        },
       },
       ingredients = {
         { type = "item", name = "lithium", amount = 10 },
@@ -75,10 +78,10 @@ local casting_dict = {
   ["kr-blank-tech-card"] = "electromagnetics", -- category: electronics
   ["kr-automation-core"] = "metallurgy",       -- category: electronics (see change above)
   ["kr-inserter-parts"] = "metallurgy",
-  -- imersium intermetiates
-  ["kr-imersium-plate"] = "metallurgy",
-  ["kr-imersium-beam"] = "metallurgy",
-  ["kr-imersium-gear-wheel"] = "metallurgy",
+  -- imersium intermetiates (already have a cannon recipe)
+  -- ["kr-imersium-plate"] = "metallurgy",
+  -- ["kr-imersium-beam"] = "metallurgy",
+  -- ["kr-imersium-gear-wheel"] = "metallurgy",
   -- kr-logistic-5 (purple belts)
   -- ["kr-superior-transport-belt"] = "metallurgy",
   -- ["kr-superior-underground-belt"] = "metallurgy",
@@ -94,20 +97,31 @@ generator_api.batch_generator(casting_dict)
 
 -- Add Recipes to Techs
 local recipe_tech_mapping = {
-  ["oc-pulse-kr-blank-tech-card"] = { "electromagnetic-plant" }, -- or "automation-science-pack" or free
-  ["oc-casting-kr-automation-core"] = { "foundry" },             -- or "kr-automation-core" tech
-  ["oc-casting-kr-inserter-parts"] = "foundry",
+  ["electromagnetic-plant"] = "oc-pulse-kr-blank-tech-card", -- or "automation-science-pack" or free
+  ["foundry"] = { "oc-casting-kr-automation-core", "oc-casting-kr-inserter-parts" },
   -- imersium intermediates
-  ["oc-casting-kr-imersium-beam"] = { "kr-imersium-processing" },
-  ["oc-casting-kr-imersium-gear-wheel"] = { "kr-imersium-processing" },
+  ["kr-advanced-furnace"] = { -- "kr-imersium-processing" the new one
+    "oc-casting-kr-imersium-plate",
+    "oc-casting-kr-imersium-beam",
+    "oc-casting-kr-imersium-gear-wheel",
+  },
   -- kr-logistic-5 (purple belts)
-  ["oc-casting-kr-superior-transport-belt"] = { "kr-logistic-5" },
-  ["oc-casting-kr-superior-underground-belt"] = { "kr-logistic-5" },
-  ["oc-casting-kr-superior-splitter"] = { "kr-logistic-5" },
+  ["kr-logistic-5"] = {
+    "oc-casting-kr-superior-transport-belt",
+    "oc-casting-kr-superior-underground-belt",
+    "oc-casting-kr-superior-splitter",
+  },
   -- high-tech
-  ["oc-pulse-kr-advanced-assembling-machine"] = { "kr-automation" },
-  ["oc-pulse-kr-empty-dt-fuel-cell"] = { "kr-fusion-energy" },
-  ["kr-matter-stabilizer"] = "kr-matter-processing",
-  ["kr-teleportation-gps-module"] = "kr-planetary-teleporter",
+  ["kr-automation"] = "oc-pulse-kr-advanced-assembling-machine",
+  ["kr-fusion-energy"] = "oc-pulse-kr-empty-dt-fuel-cell",
+  ["kr-matter-processing"] = "kr-matter-stabilizer",
+  ["kr-planetary-teleporter"] = "kr-teleportation-gps-module",
 }
-oc_tech.add_recipe_unlocks(recipe_tech_mapping)
+oc_tech.add_tech_unlocks(recipe_tech_mapping)
+
+local subgroup_mapping = {
+  ["oc-casting-kr-imersium-plate"] = "vulcanus-processes",
+  ["oc-casting-kr-imersium-beam"] = "vulcanus-processes",
+  ["oc-casting-kr-imersium-gear-wheel"] = "vulcanus-processes",
+}
+oc_recipe.change_recipes_subgroup(subgroup_mapping)

@@ -3,7 +3,7 @@ local oc_recipe = require("__OCs_base_assets__.prototypes.utils.oc_recipe")
 
 -- custom base recipes
 data:extend({
-  { -- foundry lithium plate
+  { -- forging-lithium-plate
     type = "recipe",
     name = "forging-lithium-plate",
     icons = {
@@ -13,10 +13,12 @@ data:extend({
         icon_mipmaps = 4,
       },
       {
-        icon = "__OCs_base_assets__/graphics/icons/overlayer-recipe-foundry.png",
+        icon = "__space-age__/graphics/icons/foundry.png",
         icon_size = 64,
         icon_mipmaps = 4,
-      }
+        scale = 0.25,
+        shift = { -8, 8 },
+      },
     },
     categories = { "metallurgy" },
     enabled = false,
@@ -30,7 +32,7 @@ data:extend({
     },
     allow_productivity = true,
   },
-  { -- freezing water to ice
+  { -- freezing-water to ice
     type = "recipe",
     name = "freezing-water",
     icons = {
@@ -40,9 +42,11 @@ data:extend({
         icon_mipmaps = 4,
       },
       {
-        icon = "__OCs_base_assets__/graphics/icons/overlayer-recipe-cryo-plant.png",
+        icon = "__space-age__/graphics/icons/cryogenic-plant.png",
         icon_size = 64,
         icon_mipmaps = 4,
+        scale = 0.25,
+        shift = { -8, 8 },
       }
     },
     categories = { "cryogenics" },
@@ -206,7 +210,7 @@ data:extend({
   },
 })
 
--- change crafting categories to allow foundry, EM-plant or whatever
+-- add crafting categories to allow foundry, EM-plant or whatever
 local category_mapping = {
   -- energy and fluid handling
   ["pump"] = { "metallurgy" },
@@ -230,6 +234,8 @@ local category_mapping = {
   ["electric-engine-unit"] = { "electromagnetics" }, -- electric engine
   ["lithium-plate"] = { "metallurgy", "smelting" },
   ["battery"] = { "electromagnetics" },              -- cheesy such that accumulators can be directly crafted in EMplant, too
+  ["holmium-solution"] = { "organic" },              -- buffs Fulgora bottleneck with Gleba tech
+  ["lubricant"] = { "organic" },
   -- logistics - robots
   ["roboport"] = { "electromagnetics" },
   ["flying-robot-frame"] = { "electromagnetics" },
@@ -355,6 +361,6 @@ local new_recipes_dict = {
 if mods["OCs_stone_casting"] then
   new_recipes_dict["burner-mining-drill"] = "metallurgy"
   new_recipes_dict["electric-mining-drill"] = "metallurgy"
-  new_recipes_dict["electric-furnace"] = { "metallurgy" }
+  new_recipes_dict["electric-furnace"] = "metallurgy"
 end
 generator_api.batch_generator(new_recipes_dict)

@@ -18,10 +18,12 @@ if mods["maraxsis"] then
           icon_mipmaps = 4,
         },
         {
-          icon = "__OCs_base_assets__/graphics/icons/overlayer-recipe-em-plant.png",
+          icon = "__space-age__/graphics/icons/electromagnetic-plant.png",
           icon_size = 64,
           icon_mipmaps = 4,
-        }
+          scale = 0.25,
+          shift = { -8, 8 },
+        },
       },
       categories = { "electromagnetics" },
       enabled = false,

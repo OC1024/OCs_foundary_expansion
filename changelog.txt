@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.9
+Date: 2026-11-24
+  Minor Features:
+    - Added holmium solution and lubricant recipe to biochamber.
+  Changes:
+    - Removed adding obsolete crafting categories to the advanced foundry.
+    - Replace more graphics with space age paths.
+    - For [K2SO]: Removed special recipes for imersium plates, gears and beams. There are already similar recipes anyway.
+    - For [K2SO]: Fixed category crash with the lithium conversion recipe.
+  Bugfixes:
+    - Fixed that electric furnance was not castable.
+---------------------------------------------------------------------------------------------------
 Version: 0.6.8
 Date: 2026-11-02
   Bugfixes:
